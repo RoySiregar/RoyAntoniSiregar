@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Why I write in public",
+    "file": "note-why-i-write.html",
+    "url": "https://example.com/note-why-i-write.html",
+    "date": "2026-11-05",
+    "tag": "Writing",
+    "excerpt": "On thinking out loud, learning by writing, and why imperfect notes still matter.",
+    "minutes": 1
+  },
+  {
+    "title": "Systems thinking for a human life",
+    "file": "note-systems-and-stillness.html",
+    "url": "https://example.com/note-systems-and-stillness.html",
+    "date": "2026-10-18",
+    "tag": "Mindset",
+    "excerpt": "Feedback loops, constraints, and rest — applying an engineer's lens to living well.",
+    "minutes": 2
+  }
+]
