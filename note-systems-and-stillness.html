@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en"
+      data-title-en="Systems thinking for a human life — Roy" data-title-id="Cara berpikir sistem untuk hidup manusia — Roy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <script>
-    (function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    (function(){try{
+      var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+      document.documentElement.setAttribute('data-theme',t);
+      var l=localStorage.getItem('lang');if(!l){l=((navigator.language||'en').toLowerCase().indexOf('id')===0)?'id':'en';}
+      document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);
+    }catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-lang','en');}})();
   </script>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/main.js" defer></script>
@@ -36,17 +42,22 @@
 <!-- SEO:END -->
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-id">Lompat ke konten</span></a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">Roy<span class="dot">.</span></a>
       <nav class="nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="now.html">Now</a>
-        <a href="notes.html">Notes</a>
-        <a href="tinker.html">Tinker</a>
-        <a href="about.html">About</a>
+        <a href="index.html"><span class="lang-en">Home</span><span class="lang-id">Beranda</span></a>
+        <a href="now.html"><span class="lang-en">Now</span><span class="lang-id">Sekarang</span></a>
+        <a href="notes.html"><span class="lang-en">Notes</span><span class="lang-id">Catatan</span></a>
+        <a href="tinker.html"><span class="lang-en">Tinker</span><span class="lang-id">Ngoprek</span></a>
+        <a href="philosophy.html"><span class="lang-en">Philosophy</span><span class="lang-id">Filsafat</span></a>
+        <a href="about.html"><span class="lang-en">About</span><span class="lang-id">Tentang</span></a>
         <a class="ext" href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
+        </div>
         <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.5 6.5 0 009.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -59,77 +70,50 @@
     <article style="padding-top: clamp(36px, 6vw, 56px)">
       <div class="reading">
         <div class="article-head">
-          <a class="back" href="notes.html">← Back to notes</a>
-          <h1>Systems thinking for a human life</h1>
+          <a class="back" href="notes.html"><span class="lang-en">← Back to notes</span><span class="lang-id">← Kembali ke catatan</span></a>
+          <h1 data-title="Systems thinking for a human life"><span class="lang-en">Systems thinking for a human life</span><span class="lang-id">Cara berpikir sistem untuk hidup manusia</span></h1>
           <div class="article-meta">
             <time datetime="2026-10-18">October 2026</time>
-            <span class="tag">Mindset</span>
+            <span class="tag"><span class="lang-en">Mindset</span><span class="lang-id">Pola pikir</span></span>
             <span data-readtime>5 min read</span>
           </div>
         </div>
 
         <hr style="border:0;border-top:1px solid var(--border);margin:2em 0">
 
-        <!-- EDIT: Replace with your own words. This is a template essay. -->
         <nav class="toc" data-toc aria-label="On this page" hidden></nav>
 
-        <div class="prose reveal">
-          <p>
-            I spend my days designing systems — inputs, outputs, feedback loops, constraints.
-            Somewhere along the way I started wondering why I don't treat my own life like one.
-          </p>
-
-          <p>
-            A system is mostly relationships, not parts. Sleep, food, work, people, rest — on their
-            own they're just nouns. What actually produces the outcome is the loop between them.
-            Change one, and the whole thing responds.
-          </p>
-
-          <p>
-            Feedback loops cut both ways. Good sleep sharpens focus, focus produces satisfying
-            work, satisfying work makes calmer evenings, and calm evenings make good sleep easier.
-            The same loop runs in reverse when one piece slips. Most bad weeks aren't one big
-            failure; they're a loop quietly spinning the wrong direction.
-          </p>
-
-          <p>
-            Constraints aren't the enemy. In engineering, limits — time, budget, materials — create
-            focus and force better decisions. Life gives us the hardest constraints of all: finite
-            time and finite energy. We spend a lot of it fighting that fact instead of designing
-            within it.
-          </p>
-
-          <blockquote>
-            Balance isn't a state you reach. It's a practice you return to.
-          </blockquote>
-
-          <p>
-            And rest belongs inside the system, not outside it. We tend to treat rest as the absence
-            of work, as if the machine only counts when it's producing. But maintenance is part of
-            any system that's meant to last. Rest isn't a reward for finishing; it's what makes
-            finishing possible tomorrow.
-          </p>
-
-          <p>
-            I'm still bad at all of this. But thinking in systems gives me a better question to ask.
-            Instead of "why am I tired?" — which mostly invites blame — I try to ask "which loop is
-            draining me, and where's the smallest place I could interrupt it?" Sometimes the answer
-            is sleep. Sometimes it's a conversation. Often it's something boringly small.
-          </p>
-
-          <p>
-            The point isn't to optimize a life like a dashboard. It's to notice the loops, respect
-            the constraints, and adjust gently. Engineering taught me that good systems aren't
-            perfect — they're resilient. I'd like to be, too.
-          </p>
+        <div class="prose lang-en">
+          <p>I spend my days designing systems — inputs, outputs, feedback loops, constraints. Somewhere along the way I started wondering why I don't treat my own life like one.</p>
+          <p>A system is mostly relationships, not parts. Sleep, food, work, people, rest — on their own they're just nouns. What actually produces the outcome is the loop between them. Change one, and the whole thing responds.</p>
+          <p>Feedback loops cut both ways. Good sleep sharpens focus, focus produces satisfying work, satisfying work makes calmer evenings, and calm evenings make good sleep easier. The same loop runs in reverse when one piece slips. Most bad weeks aren't one big failure; they're a loop quietly spinning the wrong direction.</p>
+          <p>Constraints aren't the enemy. In engineering, limits — time, budget, materials — create focus and force better decisions. Life gives us the hardest constraints of all: finite time and finite energy. We spend a lot of it fighting that fact instead of designing within it.</p>
+          <blockquote>Balance isn't a state you reach. It's a practice you return to.</blockquote>
+          <p>And rest belongs inside the system, not outside it. We tend to treat rest as the absence of work, as if the machine only counts when it's producing. But maintenance is part of any system that's meant to last. Rest isn't a reward for finishing; it's what makes finishing possible tomorrow.</p>
+          <p>I'm still bad at all of this. But thinking in systems gives me a better question to ask. Instead of "why am I tired?" — which mostly invites blame — I try to ask "which loop is draining me, and where's the smallest place I could interrupt it?" Sometimes the answer is sleep. Sometimes it's a conversation. Often it's something boringly small.</p>
+          <p>The point isn't to optimize a life like a dashboard. It's to notice the loops, respect the constraints, and adjust gently. Engineering taught me that good systems aren't perfect — they're resilient. I'd like to be, too.</p>
         </div>
 
-        <!-- PAGENAV:START -->
-<nav class="pagenav" aria-label="More notes"><a class="pagenav__link" href="note-why-i-write.html"><span>← Newer</span><strong>Why I write in public</strong></a></nav>
-<!-- PAGENAV:END -->
+        <div class="prose lang-id">
+          <p>Saya menghabiskan hari-hari merancang sistem — input, output, umpan balik, batasan. Entah bagaimana saya mulai bertanya kenapa saya tidak memperlakukan hidup saya sendiri seperti sebuah sistem.</p>
+          <p>Sebuah sistem sebagian besar adalah relasi, bukan bagian. Tidur, makanan, kerja, orang, istirahat — sendirian mereka hanya kata benda. Yang benar-benar menghasilkan hasil adalah loop di antaranya. Ubah satu, seluruhnya merespons.</p>
+          <p>Umpan balik bekerja dua arah. Tidur yang baik menajamkan fokus, fokus menghasilkan kerja yang memuaskan, kerja yang memuaskan membuat malam lebih tenang, dan malam yang tenang memudahkan tidur nyenyak. Loop yang sama berputar terbalik saat satu bagian meleset. Kebanyakan minggu buruk bukan satu kegagalan besar; itu loop yang diam-diam berputar ke arah yang salah.</p>
+          <p>Batasan bukan musuh. Dalam rekayasa, batasan — waktu, anggaran, material — menciptakan fokus dan memaksa keputusan yang lebih baik. Hidup memberi batasan terberat: waktu dan energi yang terbatas. Kita menghabiskan banyak energi untuk melawannya alih-alih merancang di dalamnya.</p>
+          <blockquote>Keseimbangan bukan keadaan yang kau capai. Ia latihan yang kau kembali kepada.</blockquote>
+          <p>Dan istirahat berada di dalam sistem, bukan di luarnya. Kita cenderung memperlakukan istirahat sebagai ketiadaan kerja, seolah mesin hanya berarti saat memproduksi. Tapi perawatan adalah bagian dari sistem apa pun yang dimaksudkan bertahan. Istirahat bukan hadiah karena selesai; ia yang membuat penyelesaian besok mungkin.</p>
+          <p>Saya masih buruk dalam semua ini. Tapi berpikir dalam sistem memberi saya pertanyaan yang lebih baik. Alih-alih "kenapa aku lelah?" — yang cenderung mengundang menyalahkan — saya mencoba bertanya "loop mana yang menguras saya, dan di mana titik terkecil untuk menghentikannya?" Kadang jawabannya tidur. Kadang sebuah percakapan. Sering sesuatu yang membosankan dan kecil.</p>
+          <p>Intinya bukan mengoptimalkan hidup seperti dashboard. Tapi menyadari loop-nya, menghormati batasannya, dan menyesuaikan dengan lembut. Rekayasa mengajari saya bahwa sistem yang baik tidak sempurna — mereka tangguh. Saya ingin begitu juga.</p>
+        </div>
+
+        <nav class="pagenav" aria-label="More notes">
+          <a class="pagenav__link" href="note-why-i-write.html">
+            <span><span class="lang-en">← Newer</span><span class="lang-id">← Lebih baru</span></span>
+            <strong><span class="lang-en">Why I write in public</span><span class="lang-id">Kenapa aku menulis di publik</span></strong>
+          </a>
+        </nav>
 
         <p class="muted small" style="margin-top:2.5rem">
-          <a href="notes.html">← More notes</a>
+          <a href="notes.html"><span class="lang-en">← More notes</span><span class="lang-id">← Catatan lain</span></a>
           &nbsp;·&nbsp;
           <a href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
         </p>
@@ -139,11 +123,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="small">© <span data-year></span> Roy — a quiet corner of the internet.</p>
+      <p class="small">© <span data-year></span> <span class="lang-en">Roy — a quiet corner of the internet.</span><span class="lang-id">Roy — sudut sunyi di internet.</span></p>
       <p class="small">
         <a href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-        &nbsp;·&nbsp; <a href="about.html">About</a>
-        &nbsp;·&nbsp; <a href="notes.html">Notes</a>
+        &nbsp;·&nbsp; <a href="about.html"><span class="lang-en">About</span><span class="lang-id">Tentang</span></a>
+        &nbsp;·&nbsp; <a href="notes.html"><span class="lang-en">Notes</span><span class="lang-id">Catatan</span></a>
+        &nbsp;·&nbsp; <a href="feed.xml">RSS</a>
       </p>
     </div>
   </footer>

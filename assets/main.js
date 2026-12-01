@@ -1,7 +1,7 @@
 (function () {
   var root = document.documentElement;
 
-  // Theme toggle (persisted; initial theme set by inline head script)
+  // ---------- Theme toggle ----------
   var toggle = document.querySelector("[data-theme-toggle]");
   if (toggle) {
     toggle.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark"));
@@ -13,19 +13,52 @@
     });
   }
 
-  // Active nav link
-  var file = (location.pathname.split("/").pop() || "index.html");
+  // ---------- Reading time (language-aware) ----------
+  var firstProse = document.querySelector(".prose");
+  var readMins = 1;
+  if (firstProse) {
+    var words = firstProse.textContent.trim().split(/\s+/).filter(Boolean).length;
+    readMins = Math.max(1, Math.round(words / 200));
+  }
+  function setReadTime(lang) {
+    var rt = document.querySelector("[data-readtime]");
+    if (rt) rt.textContent = readMins + (lang === "id" ? " menit baca" : " min read");
+  }
+
+  // ---------- Language switch (auto-detect set by inline head script) ----------
+  function applyLang(lang) {
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang);
+
+    var tEn = root.getAttribute("data-title-en");
+    var tId = root.getAttribute("data-title-id");
+    if (lang === "id" && tId) document.title = tId;
+    else if (tEn) document.title = tEn;
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    setReadTime(lang);
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-set-lang")); });
+  });
+  applyLang(root.getAttribute("data-lang") || "en");
+
+  // ---------- Active nav ----------
+  var file = location.pathname.split("/").pop() || "index.html";
   if (file.indexOf("note-") === 0) file = "notes.html";
   document.querySelectorAll(".nav a[href]").forEach(function (a) {
     if (a.getAttribute("href") === file) a.classList.add("active");
   });
 
-  // Footer year
+  // ---------- Footer year ----------
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
 
-  // Gentle reveal on scroll (skipped when reduced motion)
+  // ---------- Reveal on scroll ----------
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var els = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
@@ -39,19 +72,10 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  // Reading time (fills any [data-readtime])
-  var prose = document.querySelector(".prose");
-  var rt = document.querySelector("[data-readtime]");
-  if (prose && rt) {
-    var words = prose.textContent.trim().split(/\s+/).filter(Boolean).length;
-    var mins = Math.max(1, Math.round(words / 200));
-    rt.textContent = mins + " min read";
-  }
-
-  // Auto table of contents from h2/h3 in .prose
+  // ---------- Table of contents (uses the English prose as reference) ----------
   var toc = document.querySelector("[data-toc]");
-  if (toc && prose) {
-    var heads = prose.querySelectorAll("h2, h3");
+  if (toc && firstProse) {
+    var heads = firstProse.querySelectorAll("h2, h3");
     if (heads.length) {
       var ol = document.createElement("ol");
       heads.forEach(function (h, i) {

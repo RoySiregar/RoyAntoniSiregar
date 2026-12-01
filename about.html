@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en"
+      data-title-en="About — Roy" data-title-id="Tentang — Roy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <script>
-    (function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+    (function(){try{
+      var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+      document.documentElement.setAttribute('data-theme',t);
+      var l=localStorage.getItem('lang');if(!l){l=((navigator.language||'en').toLowerCase().indexOf('id')===0)?'id':'en';}
+      document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);
+    }catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-lang','en');}})();
   </script>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/main.js" defer></script>
@@ -36,17 +42,22 @@
 <!-- SEO:END -->
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main"><span class="lang-en">Skip to content</span><span class="lang-id">Lompat ke konten</span></a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">Roy<span class="dot">.</span></a>
       <nav class="nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="now.html">Now</a>
-        <a href="notes.html">Notes</a>
-        <a href="tinker.html">Tinker</a>
-        <a href="about.html">About</a>
+        <a href="index.html"><span class="lang-en">Home</span><span class="lang-id">Beranda</span></a>
+        <a href="now.html"><span class="lang-en">Now</span><span class="lang-id">Sekarang</span></a>
+        <a href="notes.html"><span class="lang-en">Notes</span><span class="lang-id">Catatan</span></a>
+        <a href="tinker.html"><span class="lang-en">Tinker</span><span class="lang-id">Ngoprek</span></a>
+        <a href="philosophy.html"><span class="lang-en">Philosophy</span><span class="lang-id">Filsafat</span></a>
+        <a href="about.html"><span class="lang-en">About</span><span class="lang-id">Tentang</span></a>
         <a class="ext" href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="id" aria-pressed="false">ID</button>
+        </div>
         <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.5 6.5 0 009.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -58,51 +69,46 @@
   <main id="main" class="wrap">
     <article style="padding-top: clamp(40px, 7vw, 64px)">
       <div class="reading">
-        <p class="eyebrow">About</p>
-        <h1>Behind the screen.</h1>
+        <p class="eyebrow"><span class="lang-en">About</span><span class="lang-id">Tentang</span></p>
+        <h1><span class="lang-en">Behind the screen.</span><span class="lang-id">Di balik layar.</span></h1>
 
         <!-- EDIT: This is a starter bio. Personalize it with your own story,
              but keep private details (full address, family, etc.) out. -->
         <div class="prose reveal" style="margin-top:1.5em">
           <p>
-            I'm Roy — an engineer who likes the human side of systems: how they're built, how they
-            fail, and how they shape the people working inside them. By trade I work on web,
-            backend, and database layers; here, I'm more interested in the person doing the work.
+            <span class="lang-en">I'm Roy — an engineer who likes the human side of systems: how they're built, how they fail, and how they shape the people working inside them. By trade I work on web, backend, and database layers; here, I'm more interested in the person doing the work.</span>
+            <span class="lang-id">Saya Roy — engineer yang menyukai sisi manusiawi dari sistem: bagaimana ia dibangun, bagaimana ia gagal, dan bagaimana ia membentuk orang-orang di dalamnya. Secara profesi saya bekerja di lapisan web, backend, dan database; di sini, saya lebih tertarik pada manusia yang mengerjakannya.</span>
           </p>
 
-          <h2>How I think</h2>
+          <h2><span class="lang-en">How I think</span><span class="lang-id">Cara saya berpikir</span></h2>
           <p>
-            I tend to see life in inputs and feedback loops — not because I want to optimize it, but
-            because it helps me stay calm. When something feels off, I try to ask which loop is
-            spinning the wrong way instead of searching for someone to blame. Most of the time the
-            answer is boringly small: sleep, a conversation, a boundary.
+            <span class="lang-en">I tend to see life in inputs and feedback loops — not because I want to optimize it, but because it helps me stay calm. When something feels off, I try to ask which loop is spinning the wrong way instead of searching for someone to blame. Most of the time the answer is boringly small: sleep, a conversation, a boundary.</span>
+            <span class="lang-id">Saya cenderung melihat hidup dalam input dan umpan balik — bukan karena ingin mengoptimalkannya, tapi karena itu membantu saya tetap tenang. Saat ada yang terasa tidak beres, saya mencoba bertanya loop mana yang berputar ke arah salah, bukan mencari siapa yang disalahkan. Biasanya jawabannya membosankan dan kecil: tidur, sebuah percakapan, sebuah batas.</span>
           </p>
 
-          <h2>What I value</h2>
+          <h2><span class="lang-en">What I value</span><span class="lang-id">Yang saya hargai</span></h2>
           <p>
-            Clarity over cleverness. Finishing small things. Staying curious without being cynical.
-            And treating balance as a practice you return to, not a place you finally arrive.
+            <span class="lang-en">Clarity over cleverness. Finishing small things. Staying curious without being cynical. And treating balance as a practice you return to, not a place you finally arrive.</span>
+            <span class="lang-id">Jelas di atas cerdik. Menyelesaikan hal kecil. Tetap penasaran tanpa jadi sinis. Dan memperlakukan keseimbangan sebagai latihan yang terus dikembalikan, bukan tempat yang akhirnya dicapai.</span>
           </p>
 
-          <h2>Why this site exists</h2>
+          <h2><span class="lang-en">Why this site exists</span><span class="lang-id">Kenapa situs ini ada</span></h2>
           <p>
-            My portfolio shows what I can build. This site is about everything around that — how I
-            think, what I'm learning, and the quiet parts of building a life. It's intentionally
-            small. I share what's useful and keep the rest private.
+            <span class="lang-en">My portfolio shows what I can build. This site is about everything around that — how I think, what I'm learning, and the quiet parts of building a life. It's intentionally small. I share what's useful and keep the rest private.</span>
+            <span class="lang-id">Portofolio menunjukkan apa yang bisa saya bangun. Situs ini tentang segala hal di sekitarnya — cara saya berpikir, apa yang sedang saya pelajari, dan bagian-bagian sunyi dalam membangun hidup. Sengaja dibuat kecil. Saya membagikan yang berguna dan menyimpan sisanya.</span>
           </p>
 
-          <h2>Let's connect</h2>
+          <h2><span class="lang-en">Let's connect</span><span class="lang-id">Mari terhubung</span></h2>
           <p>
-            For the professional, project-focused version of me, head to the
-            <a href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">portfolio</a>.
-            For everything else, the <a href="notes.html">notes</a> are the best place to start.
+            <span class="lang-en">For the professional, project-focused version of me, head to the <a href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">portfolio</a>. For everything else, the <a href="notes.html">notes</a> are the best place to start.</span>
+            <span class="lang-id">Untuk versi profesional dan fokus proyek, kunjungi <a href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">portofolio</a>. Untuk hal lainnya, <a href="notes.html">catatan</a> adalah tempat terbaik untuk mulai.</span>
           </p>
         </div>
 
         <div class="actions" style="margin-top:2rem">
-          <a class="btn btn--accent" href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">View portfolio ↗</a>
-          <a class="btn" href="notes.html">Read the notes</a>
-          <a class="btn btn--ghost" href="now.html">What I'm doing now</a>
+          <a class="btn btn--accent" href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="lang-en">View portfolio ↗</span><span class="lang-id">Lihat portofolio ↗</span></a>
+          <a class="btn" href="notes.html"><span class="lang-en">Read the notes</span><span class="lang-id">Baca catatan</span></a>
+          <a class="btn btn--ghost" href="now.html"><span class="lang-en">What I'm doing now</span><span class="lang-id">Yang sedang kukerjakan</span></a>
         </div>
       </div>
     </article>
@@ -110,11 +116,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="small">© <span data-year></span> Roy — a quiet corner of the internet.</p>
+      <p class="small">© <span data-year></span> <span class="lang-en">Roy — a quiet corner of the internet.</span><span class="lang-id">Roy — sudut sunyi di internet.</span></p>
       <p class="small">
         <a href="https://portofolio-roy-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
-        &nbsp;·&nbsp; <a href="about.html">About</a>
-        &nbsp;·&nbsp; <a href="notes.html">Notes</a>
+        &nbsp;·&nbsp; <a href="about.html"><span class="lang-en">About</span><span class="lang-id">Tentang</span></a>
+        &nbsp;·&nbsp; <a href="notes.html"><span class="lang-en">Notes</span><span class="lang-id">Catatan</span></a>
+        &nbsp;·&nbsp; <a href="feed.xml">RSS</a>
       </p>
     </div>
   </footer>

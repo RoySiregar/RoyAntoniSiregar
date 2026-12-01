@@ -4,7 +4,9 @@
   <url><loc>https://example.com/now.html</loc></url>
   <url><loc>https://example.com/notes.html</loc></url>
   <url><loc>https://example.com/tinker.html</loc></url>
+  <url><loc>https://example.com/philosophy.html</loc></url>
   <url><loc>https://example.com/about.html</loc></url>
+  <url><loc>https://example.com/note-fallen-angel.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://example.com/note-why-i-write.html</loc><lastmod>2026-11-05</lastmod></url>
   <url><loc>https://example.com/note-systems-and-stillness.html</loc><lastmod>2026-10-18</lastmod></url>
 </urlset>

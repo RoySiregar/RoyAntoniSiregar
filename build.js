@@ -67,6 +67,8 @@ function titleOf(html) {
   return m ? decode(m[1]) : "";
 }
 function h1Of(html) {
+  const dm = html.match(/<h1[^>]*data-title="([^"]*)"[^>]*>/i);
+  if (dm) return decode(dm[1]);
   const m = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   return m ? decode(m[1]) : "";
 }
@@ -237,7 +239,7 @@ ${feedItems}
 write("feed.xml", feed);
 
 // ---------- sitemap.xml ----------
-const sitemapFiles = ["index.html", "now.html", "notes.html", "tinker.html", "about.html"]
+const sitemapFiles = ["index.html", "now.html", "notes.html", "tinker.html", "philosophy.html", "about.html"]
   .concat(notes.map((n) => n.file));
 const sitemapUrls = sitemapFiles.map((file) => {
   const note = notes.find((n) => n.file === file);

@@ -482,3 +482,28 @@ a.card:hover {
   a { color: #000; text-decoration: underline; }
   .prose a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
 }
+
+/* ---------- Language switch ---------- */
+[data-lang="en"] .lang-id,
+[data-lang="id"] .lang-en { display: none !important; }
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  line-height: 1;
+}
+.lang-switch button {
+  background: var(--surface);
+  color: var(--muted);
+  border: 0;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
