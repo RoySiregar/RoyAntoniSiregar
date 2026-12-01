@@ -58,6 +58,44 @@
     el.textContent = new Date().getFullYear();
   });
 
+  // ---------- Mobile nav toggle (injected; no markup edits needed) ----------
+  var header = document.querySelector(".site-header");
+  var nav = document.querySelector(".nav");
+  if (header && nav) {
+    nav.id = nav.id || "primary-nav";
+    var navBtn = document.createElement("button");
+    navBtn.className = "nav-toggle";
+    navBtn.type = "button";
+    navBtn.setAttribute("aria-expanded", "false");
+    navBtn.setAttribute("aria-controls", nav.id);
+    navBtn.setAttribute("aria-label", "Menu");
+    navBtn.innerHTML = "<span></span><span></span><span></span>";
+    nav.parentNode.insertBefore(navBtn, nav);
+
+    function closeNav() {
+      header.classList.remove("nav-open");
+      navBtn.setAttribute("aria-expanded", "false");
+    }
+    navBtn.addEventListener("click", function () {
+      var open = header.classList.toggle("nav-open");
+      navBtn.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeNav);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeNav();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 760) closeNav();
+    });
+    document.addEventListener("click", function (e) {
+      if (header.classList.contains("nav-open") && !nav.contains(e.target) && !navBtn.contains(e.target)) {
+        closeNav();
+      }
+    });
+  }
+
   // ---------- Reveal on scroll ----------
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var els = document.querySelectorAll(".reveal");
